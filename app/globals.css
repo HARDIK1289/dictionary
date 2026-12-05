@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f3f9;
+  --bg-hover: #e7ebf5;
+  --text-primary: #141522;
+  --text-secondary: #494d66;
+  --text-muted: #70758f;
+  --border-color: #e2e6f0;
+  --border-strong: #cdd3e3;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
+  --card-shadow: 0 2px 6px rgba(20, 21, 34, 0.04),
+    0 18px 42px -18px rgba(79, 70, 229, 0.16);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia,
+    serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+.dark {
+  --bg-page: #0b0c14;
+  --bg-surface: #131522;
+  --bg-subtle: #1b1e30;
+  --bg-hover: #24283f;
+  --text-primary: #f5f6fb;
+  --text-secondary: #b6bad0;
+  --text-muted: #8489a6;
+  --border-color: #252940;
+  --border-strong: #343957;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-border: rgba(129, 140, 248, 0.35);
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.35),
+    0 22px 48px -20px rgba(0, 0, 0, 0.75);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(60rem 28rem at 12% -6%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(48rem 26rem at 88% 0%, rgba(236, 72, 153, 0.1), transparent 55%),
+    radial-gradient(40rem 24rem at 50% 18%, rgba(20, 184, 166, 0.08), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(60rem 28rem at 12% -6%, rgba(99, 102, 241, 0.2), transparent 60%),
+    radial-gradient(48rem 26rem at 88% 0%, rgba(217, 70, 239, 0.13), transparent 55%),
+    radial-gradient(40rem 24rem at 50% 18%, rgba(20, 184, 166, 0.11), transparent 60%);
+}
+
+.editorial-card {
+  box-shadow: var(--card-shadow);
 }
